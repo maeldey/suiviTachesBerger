@@ -342,7 +342,7 @@
 <body>
 
   <header>
-    <h1>🐑 Suivi Berger</h1>
+    <h1>🐑 Suivi du temps d'aide berger</h1>
     <p id="date-header"></p>
   </header>
 
@@ -521,7 +521,7 @@
       }
       list.innerHTML = duJour.map(h => `
       <li class="history-item">
-        <span class="badge">${h.duree} min</span>
+        <span class="badge">${h.duree} h</span>
         <div class="h-info">
           <strong>${h.tache}</strong>
           <span>${h.heure_debut} → ${h.heure_fin}${h.notes ? " · " + h.notes : ""}</span>
