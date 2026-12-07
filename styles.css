@@ -35,6 +35,108 @@ header {
   box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
 }
 
+.sidebar-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 9px;
+  background: var(--vert);
+  color: var(--blanc);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: min(320px, 90vw);
+  overflow-y: auto;
+  padding: 70px 18px 24px;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.task-sidebar[hidden],
+.sidebar-backdrop[hidden] {
+  display: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  border: 0;
+  background: rgba(31, 41, 55, .4);
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sidebar-heading h2 {
+  color: var(--vert);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+}
+
+.sidebar-close {
+  border: 0;
+  background: transparent;
+  color: var(--gris);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.task-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.task-form .btn-submit {
+  padding: 12px;
+  margin: 0;
+}
+
+.task-settings-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.task-settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+}
+
+.task-remove {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 1px solid #dc2626;
+  border-radius: 7px;
+  background: var(--blanc);
+  color: #b91c1c;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
 header h1 {
   font-family: 'Playfair Display', serif;
   font-size: 1.65rem;
@@ -315,4 +417,20 @@ textarea {
   border-color: var(--vert);
   background: var(--vert-pale);
   color: var(--vert);
+}
+
+@media (max-width: 520px) {
+  header {
+    padding-right: 20px;
+    padding-left: 105px;
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  .sidebar-toggle {
+    left: 10px;
+    padding: 9px 10px;
+  }
 }

@@ -1,9 +1,10 @@
-import { TASKS } from "./config.js";
 import { createEntryForm } from "./components/entry-form.js";
 import { createHistory } from "./components/history.js";
 import { createTaskCategories } from "./components/task-categories.js";
+import { createTaskSettings } from "./components/task-settings.js";
 import { createTimer } from "./components/timer.js";
 import { createToast } from "./components/toast.js";
+import { createSidebar } from "./components/sidebar.js";
 import { toDateStr, toTimeStr } from "./utils/date-time.js";
 import { sendEntry } from "./services/google-sheets.js";
 
@@ -12,6 +13,13 @@ const elements = {
   date: document.getElementById("date"),
   task: document.getElementById("tache"),
   categories: document.getElementById("cat-chips"),
+  taskList: document.getElementById("task-settings-list"),
+  taskForm: document.getElementById("task-form"),
+  newTask: document.getElementById("new-task"),
+  sidebar: document.getElementById("task-sidebar"),
+  sidebarToggle: document.getElementById("sidebar-toggle"),
+  sidebarClose: document.getElementById("sidebar-close"),
+  sidebarBackdrop: document.getElementById("sidebar-backdrop"),
   start: document.getElementById("heure_debut"),
   end: document.getElementById("heure_fin"),
   timerDisplay: document.getElementById("timer-display"),
@@ -33,7 +41,21 @@ elements.dateHeader.textContent = now.toLocaleDateString("fr-FR", {
 elements.date.value = toDateStr(now);
 elements.start.value = toTimeStr(now);
 
-createTaskCategories(elements.categories, elements.task, TASKS);
+const categories = createTaskCategories(elements.categories, elements.task);
+const showToast = createToast(elements.toast);
+createTaskSettings({
+  list: elements.taskList,
+  categories,
+  form: elements.taskForm,
+  input: elements.newTask,
+  showToast
+});
+createSidebar({
+  toggle: elements.sidebarToggle,
+  panel: elements.sidebar,
+  closeButton: elements.sidebarClose,
+  backdrop: elements.sidebarBackdrop
+});
 createTimer({
   startInput: elements.start,
   endInput: elements.end,
@@ -43,7 +65,6 @@ createTimer({
 });
 
 const history = createHistory(elements.historyList);
-const showToast = createToast(elements.toast);
 
 createEntryForm({
   form: elements.form,

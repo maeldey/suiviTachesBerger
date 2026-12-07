@@ -10,3 +10,5 @@ Le bloc de saisie permet à l'utilisateur d'entrer la tâche qu'il réalise parm
 
 ## Organisation du code
 `index.html` contient la structure de la page, `styles.css` sa présentation et le dossier `js/` les modules JavaScript natifs : composants d'interface, utilitaires et service Google Sheets. La page doit être servie via HTTP(S) (par exemple avec un hébergement statique ou un serveur local), car les navigateurs n'autorisent généralement pas les imports ES modules depuis une ouverture directe en `file://`.
+
+Les tâches prédéfinies se gèrent depuis le panneau latéral. La liste personnalisée est conservée dans le stockage local du navigateur (`localStorage`) et n'est pas partagée entre appareils ou navigateurs.

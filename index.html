@@ -18,6 +18,29 @@
     <p id="date-header"></p>
   </header>
 
+  <button
+    class="sidebar-toggle"
+    id="sidebar-toggle"
+    type="button"
+    aria-controls="task-sidebar"
+    aria-expanded="false">
+    ☰ Tâches
+  </button>
+
+  <aside class="task-sidebar" id="task-sidebar" aria-label="Gestion des tâches prédéfinies" hidden>
+    <div class="sidebar-heading">
+      <h2>Tâches prédéfinies</h2>
+      <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Masquer le panneau">×</button>
+    </div>
+    <form id="task-form" class="task-form">
+      <label for="new-task">Ajouter une tâche</label>
+      <input type="text" id="new-task" name="new-task" maxlength="80" placeholder="Nom de la tâche" required />
+      <button class="btn-submit" type="submit">Ajouter</button>
+    </form>
+    <ul class="task-settings-list" id="task-settings-list" aria-label="Tâches personnalisées"></ul>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Fermer le panneau des tâches" hidden></button>
+
   <main>
     <section class="card" aria-labelledby="entry-heading">
       <h2 id="entry-heading">📝 Nouvelle saisie</h2>
